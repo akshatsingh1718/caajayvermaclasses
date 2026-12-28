@@ -1,6 +1,12 @@
+/** Accepts "example.com", "https://example.com/" or nothing, so a typo in the host's settings cannot break the build. */
+function siteUrl(value = '') {
+  const url = value.trim().replace(/\/+$/, '') || 'https://django-caajayvermaclasses.vercel.app';
+  return /^https?:\/\//.test(url) ? url : `https://${url}`;
+}
+
 export const site = {
   name: 'CA Ajay Verma Classes',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://django-caajayvermaclasses.vercel.app',
+  url: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   description:
     'CA, CS and CMA coaching in East Patel Nagar, New Delhi since 1987. Classroom and live online batches, with a video backup of every class.',
   address: ['12/4, Main Market', 'East Patel Nagar', 'New Delhi 110008'],
