@@ -15,8 +15,13 @@ const links = [
   { href: '/blogs', label: 'Blog' },
 ];
 
+/** The current path without its trailing slash, to compare with link hrefs. */
+function useCurrentPath() {
+  return usePathname().replace(/(.)\/$/, '$1');
+}
+
 function BatchLinks({ onNavigate }: { onNavigate: () => void }) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   return batchLinks.map((group) => (
     <div key={group.programme}>
       <p className="text-sm text-muted">{group.name}</p>
@@ -39,7 +44,7 @@ function BatchLinks({ onNavigate }: { onNavigate: () => void }) {
 }
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const [batchesOpen, setBatchesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);

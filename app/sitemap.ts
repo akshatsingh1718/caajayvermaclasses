@@ -10,5 +10,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '', '/about-us', '/gallery', '/contact-us', '/blogs',
     ...blogs.map((b) => `/blogs/${b.slug}`),
     ...courses.map((c) => `/batch/${c.slug}`),
-  ].map((path) => ({ url: site.url + path }));
+  ].map((path) => ({ url: `${site.url}${path}/` }));
 }

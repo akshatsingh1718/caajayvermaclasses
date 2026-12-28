@@ -26,6 +26,15 @@ If the site moves to another domain, set `NEXT_PUBLIC_SITE_URL` before building.
 Large photos ship in two WebP widths. Add new ones with `scripts/compress-images.sh photo.jpg`.
 The font is a subset of Anek Latin (SIL Open Font License). It covers English text and ₹ only; Hindi text needs another font.
 
+## Deploying to Hostinger
+
+Add a Node.js web app from this repository, branch `main`. Hostinger detects Next.js and expects a server, so change:
+
+- Framework preset: Other (or another static preset such as Vite), not Next.js
+- Build command: `npm run build`
+- Output directory: `out`
+- Environment variable: `NEXT_PUBLIC_SITE_URL`, the full address of the site
+
 ## Why a static export
 
 Next.js 14 no longer gets security fixes, and its known advisories affect the server and image optimizer. A static
