@@ -1,42 +1,42 @@
--   use <code> for red letters
--   use <strong> for bold letters
+# CA Ajay Verma Classes
 
-# caajayvermaclasses
+Next.js 14 (App Router), Tailwind CSS and Framer Motion. Every page is static: `npm run build` writes the site to `out/`,
+which any static host can serve.
 
-# Changes
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+npx serve out    # preview the build
+```
 
-## 02-02-2025
+If the site moves to another domain, set `NEXT_PUBLIC_SITE_URL` before building. It is used for the sitemap and share links.
 
--   our batches
+## Where things are
 
-    CA Foundataion
-    CMA Foundation Course
-    cseet
-    CA Inter
-    CMA Inter
-    CS Executive
+| To change | Edit |
+| --- | --- |
+| Timetables and fees | `content/batches/*.json` (same row format as the Django app) |
+| Phone, email, address, hours, social links | `lib/site.ts` |
+| FAQs, testimonials, blog list | `lib/content.ts` |
+| Batch menu | `lib/batch-links.ts` |
+| Colours, type sizes, spacing | `tailwind.config.ts` |
+| Animations | `components/motion.tsx`, `app/template.tsx` |
 
--   Statics
+Large photos ship in two WebP widths. Add new ones with `scripts/compress-images.sh photo.jpg`.
+The font is a subset of Anek Latin (SIL Open Font License). It covers English text and ₹ only; Hindi text needs another font.
 
-best fac - 10+
-regular bat - 10+
-satisfied - 25,000+
-yot -35+
+## Why a static export
 
--   Teaccher facutly - HIDE html
+Next.js 14 no longer gets security fixes, and its known advisories affect the server and image optimizer. A static
+export runs neither. Move to a supported Next.js version before adding API routes, server actions or `next/image` optimization.
 
--   Upcoming Events - All Events
--   Change main page carousel images
+## Timetable data
 
-## 03-Feb-2025
+`content/batches/*.json` is byte-for-byte the Django app's data. Subjects, teachers, dates and times print exactly as
+written there, and fees print as ₹ with the same amounts.
 
--   Footer: Added connect, Opening hours, Imp links
--   Added sticky whatsapp button
--   Batches time table page added. (batch-time-table.html)
+Outside the timetables, two things were corrected: a testimonial by Atul Gaur was labelled Pritika Nagi, and the landline
+linked to a different number from the one displayed (011-7961-0736 is now used for both).
 
-## 01-03-2025
-
--   Added blog page
--   Added social media links
--   Menu dropdown bug fix
--   Fixed about us text overflowing on right from purple bg.
+The Django version is kept at the `django-final` tag.

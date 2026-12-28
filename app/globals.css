@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white font-sans text-base text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-stretch: 88%; @apply font-bold tracking-tight; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid theme('colors.amber.DEFAULT'); outline-offset: 3px; box-shadow: 0 0 0 3px theme('colors.ink'); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .link { @apply font-semibold text-navy underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-navy; }
+}
